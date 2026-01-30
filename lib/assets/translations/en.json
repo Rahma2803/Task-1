@@ -1,0 +1,17 @@
+{
+  "app_name": "Evently",
+  "home": "Home",
+  "language": "Language",
+  "theme": "Theme",
+  "dark_mode": "Dark Mode",
+  "light_mode": "Light Mode",
+  "settings": "Settings",
+  "welcome": "Welcome!",
+  "logout": "Logout",
+  "login": "Login",
+  "email": "Email",
+  "password": "Password",
+  "save": "Save",
+  "cancel": "Cancel",
+  "ok": "OK"
+}
