@@ -1,17 +1,64 @@
 {
   "app_name": "Evently",
+
   "home": "Home",
+  "love": "Love",
+  "profile": "Profile",
+
   "language": "Language",
   "theme": "Theme",
+  "Arabic" : "Arabic",
+  "English" : "English",
   "dark_mode": "Dark Mode",
   "light_mode": "Light Mode",
-  "settings": "Settings",
-  "welcome": "Welcome!",
+
+  "login_to_your_account": "Login to your account",
+  "enter_your_email": "Enter your email",
+  "enter_your_password": "Enter your password",
+  "forget_password_?": "Forgot password?",
+  "logIn": "Login",
+  "Don’t_have_an_account_?": "Don’t have an account?",
+  "sign_up": "Sign Up",
+  "log_in_with_google": "Sign in with Google",
+  "create_your_account": "Create your account",
+  "enter_your_name": "Enter your name",
+  "confirm_your_password": "Confirm your password",
+  "signup": "Sign Up",
+  "Aready_have_an_account_?": "Already have an account?",
+  "log_in": "Log In",
+  "sign_uo_with_google": "Sign up with Google",
+
+
+  "personalize_title": "Personalize Your Experience",
+  "personalize_desc": "Choose your preferred theme and language",
+
+  "skip": "Skip",
+  "next": "Next",
+  "start": "Let's Start",
+
   "logout": "Logout",
-  "login": "Login",
   "email": "Email",
-  "password": "Password",
-  "save": "Save",
-  "cancel": "Cancel",
-  "ok": "OK"
+
+  "onboard_1_title": "Find Events That Inspire You",
+  "onboard_1_desc": "Dive into a world of events crafted to fit your unique interests. Whether you're into live music, art workshops, professional networking, or simply discovering new experiences, we have something for everyone. Our curated recommendations will help you explore, connect, and make the most of every opportunity around you.",
+
+  "onboard_2_title": "Effortless Event Planning",
+  "onboard_2_desc": "Take the hassle out of organizing events with our all-in-one planning tools. From setting up invites and managing RSVPs to scheduling reminders and coordinating details, we’ve got you covered. Plan with ease and focus on what matters – creating an unforgettable experience for you and your guests.",
+
+  "onboard_3_title": "Connect with Friends & Share Moments",
+  "onboard_3_desc": "Make every event memorable by sharing the experience with others. Our platform lets you invite friends, keep everyone in the loop, and celebrate moments together. Capture and share the excitement with your network, so you can relive the highlights and cherish the memories.",
+  "search_for_event": "Search for event",
+
+  "all": "All",
+  "sport": "Sport",
+  "birthday": "Birthday",
+  "meeting": "Meeting",
+  "gaming": "Gaming",
+  "workshop": "Workshop",
+  "book_club": "Book Club",
+  "exhibition": "Exhibition",
+  "holiday": "Holiday",
+  "eating": "Eating",
+
+  "welcome_back": "Welcome back"
 }

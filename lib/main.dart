@@ -1,7 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:evently/AddEvent/add_event.dart';
 import 'package:evently/Screens/home_screen.dart';
 import 'package:evently/Screens/onBoarding_screen.dart';
 import 'package:evently/Screens/set_up_screen.dart';
+import 'package:evently/auth/login/log_in.dart';
+import 'package:evently/auth/login/sign_up.dart';
 import 'package:evently/providers/app_theme_provider.dart';
 import 'package:evently/utities/app_routes.dart';
 import 'package:evently/utities/app_themes.dart';
@@ -40,11 +43,14 @@ class MyApp extends StatelessWidget {
       supportedLocales: context.supportedLocales,
       locale: context.locale, 
       debugShowCheckedModeBanner: false,
-      initialRoute: AppRoutes.setUpRouteName,
+      initialRoute: AppRoutes.addEventRouteName,
       routes: {
         AppRoutes.HomeRouteName: (context) => HomeScreen(),
         AppRoutes.setUpRouteName: (context) => SetUpScreen(),
         AppRoutes.onBoardingRouteName: (context) => OnboardingScreen(),
+        AppRoutes.logInRouteName: (context) => LogInScreen(),
+        AppRoutes.signUpRouteName: (context) => SignUpScreen(),
+        AppRoutes.addEventRouteName: (context) => AddEvent(),
       },
 
       theme: AppTheme.lightTheme,
