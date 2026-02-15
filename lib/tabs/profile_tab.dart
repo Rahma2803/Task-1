@@ -1,9 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:evently/providers/user_provider.dart';
 import 'package:evently/utities/app_assets.dart';
 import 'package:evently/utities/app_colors.dart';
+import 'package:evently/utities/app_routes.dart';
 import 'package:evently/utities/conext_extentions.dart';
 import 'package:evently/widgets/settings_item.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class ProfileTab extends StatefulWidget {
   const ProfileTab({super.key});
@@ -17,7 +20,7 @@ class _ProfileTabState extends State<ProfileTab> {
   Widget build(BuildContext context) {
     final textTheme = context.theme.textTheme;
     final isDark = context.watchTheme.isDarkMode();
-
+    var userProvider = Provider.of<UserProvider>(context);
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.symmetric(
@@ -32,12 +35,12 @@ class _ProfileTabState extends State<ProfileTab> {
               ClipOval(child: Image.asset(AppAssets.profile)),
 
               Text(
-                "user_name".tr(),
+                userProvider.currentUser!.name,
                 style: textTheme.titleLarge,
               ),
 
               Text(
-                "user_email".tr(),
+                userProvider.currentUser!.email,
                 style: textTheme.bodyMedium,
               ),
 
@@ -107,7 +110,9 @@ class _ProfileTabState extends State<ProfileTab> {
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
 
-                  onPressed: () {},
+                  onPressed: () {
+                       Navigator.of(context).pushNamed(AppRoutes.logInRouteName);
+                  },
 
                   icon: const Icon(
                     Icons.logout,

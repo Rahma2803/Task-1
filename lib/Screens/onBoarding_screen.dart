@@ -204,7 +204,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   if (currentPage ==
                         onboardingPages.length - 1) {
                       Navigator.of(context).pushNamed(
-                          AppRoutes.HomeRouteName);
+                          AppRoutes.logInRouteName);
                     } else {
                       _pageController.nextPage(
                         duration: const Duration(

@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:evently/utities/app_assets.dart';
 import 'package:evently/utities/app_colors.dart';
-import 'package:evently/utities/app_routes.dart';
 import 'package:evently/utities/conext_extentions.dart';
 import 'package:flutter/material.dart';
 

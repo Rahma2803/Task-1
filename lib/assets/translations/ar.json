@@ -52,13 +52,48 @@
   "sport": "رياضة",
   "birthday": "عيد ميلاد",
   "meeting": "اجتماع",
-  "gaming": "ألعاب",
-  "workshop": "ورشة عمل",
   "book_club": "نادي الكتاب",
   "exhibition": "معرض",
-  "holiday": "عطلة",
-  "eating": "طعام",
 
-  "welcome_back": "مرحباً بعودتك"
+  "welcome_back": "مرحباً بعودتك",
+  "add_event": "إضافة حدث",
+
+
+  "title": "العنوان",
+  "event_title": "عنوان الحدث",
+
+  "description": "الوصف",
+  "event_description": "اكتب وصف الحدث هنا...",
+  "login_success": "تم تسجيل الدخول بنجاح",
+  "login_failed": "فشل تسجيل الدخول",
+  "no_user_found": "لا يوجد حساب بهذا البريد الإلكتروني",
+  "wrong_password": "كلمة المرور غير صحيحة",
+  "invalid_email": "البريد الإلكتروني غير صالح",
+  "something_went_wrong": "حدث خطأ ما",
+  "event_date": "تاريخ الحدث",
+  "choose_date": "اختر التاريخ",
+    "loading": "جاري التحميل...",
+  "success": "تم بنجاح",
+  "error": "خطأ",
+  "ok": "حسناً",
+  "try_again": "حاول مرة أخرى",
+  "cancel": "إلغاء",
+  "account_created_successfully": "تم إنشاء الحساب بنجاح",
+  "registration_failed": "فشل إنشاء الحساب",
+
+  "event_time": "وقت الحدث",
+  "choose_time": "اختر الوقت",
+
+  "add_event_button": "إضافة الحدث",
+   "no_events_added": "لا توجد أحداث مضافة بعد",
+   "no_fav_events_added": "لا توجد أحداث مفضلة مضافة بعد",
+
+  "event_description_hint": "اكتب وصف الحدث هنا...",
+
+  "update_event": "تعديل الحدث",
+
+  "event_details": "تفاصيل الحدث"
+
+
 
 }

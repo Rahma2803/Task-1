@@ -1,43 +1,36 @@
+
 import 'package:easy_localization/easy_localization.dart';
-import 'package:evently/models.dart/event.dart';
+import 'package:evently/providers/event_list_provider.dart';
+import 'package:evently/providers/user_provider.dart';
 import 'package:evently/utities/app_colors.dart';
 import 'package:evently/utities/conext_extentions.dart';
 import 'package:evently/widgets/event_item.dart';
 import 'package:evently/widgets/tab_item.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class HomeTab extends StatefulWidget {
-  HomeTab({super.key});
+  const HomeTab({super.key});
  
   @override
   State<HomeTab> createState() => _HomeTabState();
 }
 
 class _HomeTabState extends State<HomeTab> {
-   int selectedIndex = 0;
+
+   late EventListProvider eventsProvider;
+   late UserProvider userProvider;
+   @override
+   void initState(){
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_){
+       eventsProvider.getEventsFromFirBase(userProvider.currentUser!.id);
+    }); 
+   }
   @override
   Widget build(BuildContext context) {
-    final List<EventTabModel> eventsList = [
-      EventTabModel(titleKey: "all", icon: Icons.apps),
-
-      EventTabModel(titleKey: "sport", icon: Icons.sports_soccer),
-
-      EventTabModel(titleKey: "birthday", icon: Icons.cake),
-
-      EventTabModel(titleKey: "meeting", icon: Icons.meeting_room),
-
-      EventTabModel(titleKey: "gaming", icon: Icons.videogame_asset),
-
-      EventTabModel(titleKey: "workshop", icon: Icons.build),
-
-      EventTabModel(titleKey: "book_club", icon: Icons.menu_book),
-
-      EventTabModel(titleKey: "exhibition", icon: Icons.museum),
-
-      EventTabModel(titleKey: "holiday", icon: Icons.beach_access),
-
-      EventTabModel(titleKey: "eating", icon: Icons.restaurant),
-    ];
+    eventsProvider = Provider.of<EventListProvider>(context);
+    userProvider = Provider.of<UserProvider>(context);
     final textTheme = context.theme.textTheme;
     final isDark = context.watchTheme.isDarkMode();
     return Scaffold(
@@ -50,7 +43,7 @@ class _HomeTabState extends State<HomeTab> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
                Text("welcome_back".tr(),style: textTheme.bodyMedium,),
-               Text("john sawfat", style: textTheme.titleLarge,),
+               Text(userProvider.currentUser!.name, style: textTheme.titleLarge,),
             ],
           ),
         ),
@@ -72,7 +65,7 @@ class _HomeTabState extends State<HomeTab> {
           )
         ],
       ),
-      body: Container(
+      body: SizedBox(
         width: double.infinity,
         child: Column(
           children: [
@@ -86,11 +79,11 @@ class _HomeTabState extends State<HomeTab> {
                 )
               ),
               child: DefaultTabController(
-                length: eventsList.length,
+                length: eventsProvider.eventsList.length,
                 child: TabBar(
                   isScrollable: true,
                   onTap: (value) {
-                    selectedIndex = value;
+                    eventsProvider.changeIndex(value,eventsProvider.eventsList,userProvider.currentUser!.id);
                     setState(() {});
                   },
                   labelColor: Colors.transparent,
@@ -101,12 +94,12 @@ class _HomeTabState extends State<HomeTab> {
                   indicatorColor: AppColors.transparentColor,
                   labelPadding: EdgeInsets.symmetric(horizontal: context.w*0.0001),
                   tabAlignment: TabAlignment.start,
-                  overlayColor: MaterialStateProperty.all( AppColors.transparentColor,),
-                  tabs:eventsList.map((event) {
+                  overlayColor: WidgetStateProperty.all( AppColors.transparentColor,),
+                  tabs:eventsProvider.eventsList.map((event) {
                         return TabItem(
                             title:event.titleKey,
                             icon: event.icon,
-                            isSelected: selectedIndex == eventsList.indexOf(event),
+                            isSelected: eventsProvider.selectedIndex == eventsProvider.eventsList.indexOf(event),
                             borderColor: isDark
                                 ? AppColors.blueColor
                                 : AppColors.lightGreyColor,
@@ -128,14 +121,16 @@ class _HomeTabState extends State<HomeTab> {
                 ),
               ),
             Expanded(
-              child: ListView.separated(
+              child: eventsProvider.filterEvents.isEmpty ? 
+               Text("no_events_added".tr(),style: textTheme.titleLarge,)
+               : ListView.separated(
                 itemBuilder: (context,index){
-                  return EventItem();
+                  return EventItem(event: eventsProvider.filterEvents[index],);
                 }, 
                 separatorBuilder: (context,index){
                   return SizedBox(height: context.h*0.02,);
                 }, 
-                itemCount: 10
+                itemCount: eventsProvider.filterEvents.length
               ),
             )
           ],
@@ -143,4 +138,6 @@ class _HomeTabState extends State<HomeTab> {
       ),
     );
   }
+
+  
 }

@@ -27,28 +27,34 @@
   "Aready_have_an_account_?": "Already have an account?",
   "log_in": "Log In",
   "sign_uo_with_google": "Sign up with Google",
-
-
   "personalize_title": "Personalize Your Experience",
   "personalize_desc": "Choose your preferred theme and language",
-
   "skip": "Skip",
   "next": "Next",
   "start": "Let's Start",
-
   "logout": "Logout",
   "email": "Email",
-
+  "loading": "Loading...",
+  "success": "Success",
+  "error": "Error",
+  "ok": "OK",
+  "try_again": "Try Again",
+  "cancel": "Cancel",
+  "login_success": "Logged in successfully",
+  "login_failed": "Login failed",
+  "no_user_found": "No user found with this email",
+  "wrong_password": "Wrong password",
+  "invalid_email": "Invalid email address",
+  "something_went_wrong": "Something went wrong",
+  "account_created_successfully": "Account created successfully",
+  "registration_failed": "Registration failed",
   "onboard_1_title": "Find Events That Inspire You",
   "onboard_1_desc": "Dive into a world of events crafted to fit your unique interests. Whether you're into live music, art workshops, professional networking, or simply discovering new experiences, we have something for everyone. Our curated recommendations will help you explore, connect, and make the most of every opportunity around you.",
-
   "onboard_2_title": "Effortless Event Planning",
   "onboard_2_desc": "Take the hassle out of organizing events with our all-in-one planning tools. From setting up invites and managing RSVPs to scheduling reminders and coordinating details, we’ve got you covered. Plan with ease and focus on what matters – creating an unforgettable experience for you and your guests.",
-
   "onboard_3_title": "Connect with Friends & Share Moments",
   "onboard_3_desc": "Make every event memorable by sharing the experience with others. Our platform lets you invite friends, keep everyone in the loop, and celebrate moments together. Capture and share the excitement with your network, so you can relive the highlights and cherish the memories.",
   "search_for_event": "Search for event",
-
   "all": "All",
   "sport": "Sport",
   "birthday": "Birthday",
@@ -59,6 +65,19 @@
   "exhibition": "Exhibition",
   "holiday": "Holiday",
   "eating": "Eating",
-
-  "welcome_back": "Welcome back"
+  "welcome_back": "Welcome back",
+  "add_event": "Add Event",
+  "title": "Title",
+  "event_title": "Event Title",
+  "description": "Description",
+  "event_description": "Write event description here...",
+  "event_date": "Event Date",
+  "choose_date": "Choose Date",
+  "event_time": "Event Time",
+  "choose_time": "Choose Time",
+  "no_events_added": "No events added yet",
+  "no_fav_events_added": "No favourite events added yet",
+  "event_description_hint": "Write event description here...",
+  "update_event": "Update Event",
+  "event_details": "Event Details"
 }

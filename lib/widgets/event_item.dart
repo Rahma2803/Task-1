@@ -1,13 +1,23 @@
-import 'package:evently/utities/app_assets.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:evently/models.dart/event_modal.dart';
+import 'package:evently/providers/event_list_provider.dart';
+import 'package:evently/providers/user_provider.dart';
 import 'package:evently/utities/app_colors.dart';
+import 'package:evently/utities/app_routes.dart';
 import 'package:evently/utities/conext_extentions.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class EventItem extends StatelessWidget {
-  const EventItem({super.key});
+  EventModel event;
+  late EventListProvider eventsProvider;
+  late UserProvider userProvider;
+  EventItem({super.key,required this.event});
 
   @override
   Widget build(BuildContext context) {
+    userProvider = Provider.of<UserProvider>(context);
+    eventsProvider = Provider.of<EventListProvider>(context);
     final textTheme = context.theme.textTheme;
     final isDark = context.watchTheme.isDarkMode();
     return Container(
@@ -18,7 +28,7 @@ class EventItem extends StatelessWidget {
         image: DecorationImage(
           fit: BoxFit.fill,
           image: AssetImage(
-            AppAssets.bdLight,
+            event.image
           ),
         ),
 
@@ -43,7 +53,7 @@ class EventItem extends StatelessWidget {
                   width: 1,
                 ),
               ),
-              child: Text("21 Jan", style: textTheme.labelMedium,),
+              child: Text(DateFormat("d MMM").format(event.date), style: textTheme.labelMedium,),
             ),
             Container(
               padding: EdgeInsets.symmetric(horizontal: context.w*0.02, vertical: context.h*0.012),
@@ -57,12 +67,28 @@ class EventItem extends StatelessWidget {
                 ),
               ),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  Text("This is a Birthday Party", style: textTheme.titleSmall,),
+                  Expanded(child: Text(event.title, style: textTheme.titleSmall,)),
                   IconButton(
-                    onPressed: (){},
-                    icon: Icon(Icons.favorite_rounded),
+                    onPressed: (){
+                      eventsProvider.updateFav(event,userProvider.currentUser!.id);
+                    },
+                    icon: Icon(event.isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded),
+                    color: isDark ? AppColors.blueColor :  AppColors.darkBlueColor,
+                    iconSize: 30,
+                    padding: EdgeInsets.zero, 
+                    constraints: const BoxConstraints(),
+                  ),
+                  IconButton(
+                    onPressed: (){
+                       Navigator.pushNamed(
+                        context,
+                        AppRoutes.eventDetailsRouteName,
+                        arguments: event,
+                      );
+                    },
+                    icon: Icon(Icons.menu_book),
                     color: isDark ? AppColors.blueColor :  AppColors.darkBlueColor,
                     iconSize: 30,
                     padding: EdgeInsets.zero, 

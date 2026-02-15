@@ -18,8 +18,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final List<Widget> tabs = [
     HomeTab(),
-    const FavTab(),
-    const ProfileTab(),
+    FavTab(),
+    ProfileTab(),
   ];
 
   @override

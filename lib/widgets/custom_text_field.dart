@@ -9,17 +9,29 @@ class CustomTextField extends StatelessWidget {
   Widget ? prefix;
   Widget ? suffix;
   String text;
-  CustomTextField({super.key, this.fillColor,this.filled,this.prefix,this.suffix,required this.text});
+  int maxLines;
+  bool obsecureText;
+  TextInputType keyBoardType;
+  TextEditingController? controller;
+  void Function(String?)? onChanging;
+  String? Function(String?)? onValidtator;
+  CustomTextField({super.key,this.keyBoardType = TextInputType.text,this.obsecureText=false,this.controller,this.onChanging,this.onValidtator, this.fillColor,this.filled,this.prefix,this.suffix,required this.text, this.maxLines=1});
 
   @override
   Widget build(BuildContext context) {
     final bool isDarkMode = context.watchTheme.isDarkMode();
     final textTheme = context.theme.textTheme;
     return TextFormField(
-      decoration: InputDecoration(
+      controller: controller,
+      keyboardType: keyBoardType,
+      onChanged: onChanging,
+      validator: onValidtator,
+      maxLines: maxLines,
+      obscureText : obsecureText,
+      decoration: InputDecoration( 
         contentPadding: EdgeInsets.symmetric(
           vertical: context.h*0.02,
-          horizontal: context.w*0.04
+          horizontal: context.w*0.02
         ),
         enabledBorder: buildDecorationBorder(borderColor: isDarkMode ? AppColors.blueColor : AppColors.lightGreyColor),
         focusedBorder: buildDecorationBorder(borderColor:  isDarkMode ? AppColors.blueColor : AppColors.lightGreyColor),
@@ -27,7 +39,7 @@ class CustomTextField extends StatelessWidget {
         focusedErrorBorder: buildDecorationBorder(borderColor: AppColors.redColor ),
         filled: filled,
         fillColor: fillColor,
-        prefix: prefix,
+        prefixIcon: prefix,
         suffixIcon: Padding(
           padding: EdgeInsets.only(right: context.w*0.04),
           child: suffix,

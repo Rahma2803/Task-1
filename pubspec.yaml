@@ -33,6 +33,11 @@ dependencies:
   provider: ^6.1.5+1
   easy_localization: ^3.0.8
   country_flags: ^4.1.1
+  firebase_core: ^4.4.0
+  cloud_firestore: ^6.1.2
+  fluttertoast: ^9.0.0
+  firebase_auth: ^6.1.4
+  google_sign_in: ^7.2.0
 
 
 
